@@ -18,12 +18,13 @@
     <h3>Playlists</h3>
     <div class="playlists">
         <a href="/playlists/covers/">Covers</a>
+        <a href="/playlists/dead-feeling-ep/">Dead Feeling EP</a>
         <a href="/playlists/drifting-north-lp/">Drifting North LP</a>
         <a href="/playlists/new-songs/">New Songs</a>
     </div>
     <script>
     // Old-style links (/playlists/#folder) go to the playlist's own page.
-    var folders = ["covers","drifting-north-lp","new-songs"];
+    var folders = ["covers","dead-feeling-ep","drifting-north-lp","new-songs"];
     var name = decodeURIComponent(location.hash.slice(1));
     if (folders.indexOf(name) >= 0) location.replace('/playlists/' + encodeURIComponent(name) + '/');
     </script>
