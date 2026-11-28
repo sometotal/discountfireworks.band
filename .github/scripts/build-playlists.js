@@ -53,7 +53,9 @@ function readSettings(dir) {
   }
 }
 
-function page({ title, url, image, type, body }) {
+// No og:image on purpose: without one, link previews (iMessage etc.) show the
+// site's bang favicon in a compact card, the same as sharing the homepage.
+function page({ title, url, type, body }) {
   return `<!DOCTYPE html>
 ${MARKER}
 <html>
@@ -63,7 +65,6 @@ ${MARKER}
     <meta property="og:title" content="${esc(title)}">
     <meta property="og:type" content="${type}">
     <meta property="og:url" content="${esc(SITE + url)}">
-    <meta property="og:image" content="${esc(SITE + image)}">
     <link rel="stylesheet" href="/css.css">
     <link rel="stylesheet" href="/playlists/player.css">
 </head>
@@ -135,7 +136,6 @@ for (const entry of fs.readdirSync(ROOT, { withFileTypes: true })) {
   write(indexFile, page({
     title: `${title} - Discount Fireworks`,
     url,
-    image: cover ? href('playlists', folder, cover) : '/discount-fireworks.jpg',
     type: 'music.playlist',
     body,
   }));
@@ -159,7 +159,6 @@ const indexBody = [
 write(path.join(ROOT, 'index.html'), page({
   title: 'Discount Fireworks - Playlists',
   url: '/playlists/',
-  image: '/discount-fireworks.jpg',
   type: 'website',
   body: indexBody,
 }));
