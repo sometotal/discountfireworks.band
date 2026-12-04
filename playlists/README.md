@@ -24,8 +24,8 @@ files uploaded on github.com). To fix it, run the build yourself and commit:
 - Tracks play in filename order, so prefix them with numbers (`01 Song.mp3`,
   `02 Other Song.mp3`). The leading number is hidden in the track list.
 - Optional cover art: put an image in the folder. `cover.jpg` (or `folder.jpg`,
-  `front.png`, ...) is used first, otherwise the first image found. It's also
-  the link-preview image.
+  `front.png`, ...) is used first, otherwise the first image found. Shared
+  links preview with the site's bang icon, like the homepage.
 - Folders or files starting with `_` or `.` are ignored.
 
 The `index.html` files are generated, so don't edit them by hand.
