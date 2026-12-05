@@ -15,7 +15,7 @@
 // Optional per-folder settings in playlists/<folder>/playlist.json:
 //   { "title": "Rehearsal Covers", "band": "Other Band",
 //     "moved_to": "https://sometotal.com/playlists/some-slug/" }
-// Without moved_to, a folder forwards to /playlists/discount-fireworks-<folder>/.
+// Without moved_to, a folder forwards to /playlists/discount-fireworks/<folder>/.
 const fs = require('fs');
 const path = require('path');
 
@@ -117,7 +117,7 @@ for (const entry of fs.readdirSync(ROOT, { withFileTypes: true })) {
   const settings = readSettings(dir);
   const title = settings.title || titleFromFolder(folder);
   const url = href('playlists', folder) + '/';
-  const moved = settings.moved_to || NEW_HOME + 'discount-fireworks-' + folder + '/';
+  const moved = settings.moved_to || NEW_HOME + 'discount-fireworks/' + folder + '/';
 
   const body = [
     `    <h3>${esc(title)}</h3>`,

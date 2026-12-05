@@ -9,7 +9,7 @@ playlists, which the Some Total pages play from, until the audio moves to
 Cloudflare R2. Each folder's `index.html` just forwards visitors to that
 playlist's Some Total page, so links people already have keep working.
 
-- A folder forwards to `sometotal.com/playlists/discount-fireworks-<folder>/`.
+- A folder forwards to `sometotal.com/playlists/discount-fireworks/<folder>/`.
   To send it somewhere else, add a `playlist.json` to the folder:
   `{ "title": "Rehearsal Covers", "band": "Other Band", "moved_to": "https://sometotal.com/playlists/some-slug/" }`
 - Old `/playlists/#folder` links forward too.
