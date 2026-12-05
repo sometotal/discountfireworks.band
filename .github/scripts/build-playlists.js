@@ -13,7 +13,8 @@
 // writes nothing and fails if any page is missing or out of date.
 //
 // Optional per-folder settings in playlists/<folder>/playlist.json:
-//   { "title": "Rehearsal Covers", "moved_to": "https://sometotal.com/playlists/some-slug/" }
+//   { "title": "Rehearsal Covers", "band": "Other Band",
+//     "moved_to": "https://sometotal.com/playlists/some-slug/" }
 // Without moved_to, a folder forwards to /playlists/discount-fireworks-<folder>/.
 const fs = require('fs');
 const path = require('path');
@@ -124,7 +125,7 @@ for (const entry of fs.readdirSync(ROOT, { withFileTypes: true })) {
   ].join('\n');
 
   write(indexFile, page({
-    title: `${title} - Discount Fireworks`,
+    title: `${title} - ${settings.band || 'Discount Fireworks'}`,
     url,
     type: 'music.playlist',
     body,
